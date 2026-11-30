@@ -1,0 +1,41 @@
+00:00:09.931884 Using execution engine 1
+00:00:09.986190 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:10.020432 NEM:  info: Found optional import WinHvPlatform.dll!WHvQueryGpaRangeDirtyBitmap.
+00:00:10.020457 NEM:  info: Found optional import WinHvPlatform.dll!WHvResumePartitionTime.
+00:00:10.020464 NEM:  info: Found optional import WinHvPlatform.dll!WHvSuspendPartitionTime.
+00:00:10.020470 NEM:  info: Found optional import WinHvPlatform.dll!WHvRequestInterrupt.
+00:00:10.020476 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorXsaveState.
+00:00:10.020482 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorXsaveState.
+00:00:10.020488 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorState.
+00:00:10.020495 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorState.
+00:00:10.020503 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorInterruptControllerState.
+00:00:10.020511 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorInterruptControllerState.
+00:00:10.020519 NEM:  info: Found optional import WinHvPlatform.dll!WHvGetVirtualProcessorInterruptControllerState2.
+00:00:10.020533 NEM:  info: Found optional import WinHvPlatform.dll!WHvSetVirtualProcessorInterruptControllerState2.
+00:00:10.020548 NEM:  info: Found optional import vid.dll!VidGetHvPartitionId.
+00:00:10.020556 NEM:  info: Found optional import vid.dll!VidGetPartitionProperty.
+00:00:10.020865 NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+00:00:10.020875 NEM: WHvCapabilityCodeExtendedVmExits      = 0x0000000000007fff
+00:00:10.020884 NEM:                           X64CpuidExit: 1
+00:00:10.020891 NEM:                             X64MsrExit: 1
+00:00:10.020896 NEM:                          ExceptionExit: 1
+00:00:10.020903 NEM:                           X64RdtscExit: 1
+00:00:10.020909 NEM:                     X64ApicSmiExitTrap: 1
+00:00:10.020914 NEM:                          HypercallExit: 1
+00:00:10.020920 NEM:                X64ApicInitSipiExitTrap: 1
+00:00:10.020925 NEM:              X64ApicWriteLint0ExitTrap: 1
+00:00:10.020930 NEM:              X64ApicWriteLint1ExitTrap: 1
+00:00:10.020936 NEM:                X64ApicWriteSvrExitTrap: 1
+00:00:10.020941 NEM:                 UnknownSynicConnection: 1
+00:00:10.020946 NEM:              RetargetUnknownVpciDevice: 1
+00:00:10.020951 NEM:                X64ApicWriteLdrExitTrap: 1
+00:00:10.020957 NEM:                X64ApicWriteDfrExitTrap: 1
+00:00:10.020962 NEM:                     GpaAccessFaultExit: 1
+00:00:10.020972 NEM: WHvCapabilityCodeFeatures             = 0x00000000000002ff
+00:00:10.020978 NEM:                           PartialUnmap: 1
+00:00:10.020984 NEM:                     LocalApicEmulation: 1
+00:00:10.020989 NEM:                                  Xsave: 1
+00:00:10.020995 NEM:                      DirtyPageTracking: 1
+00:00:10.021001 NEM:                     SpeculationControl: 1
+00:00:10.021006 NEM:                         ApicRemoteRead: 1
+00:00:10.026129 NEM: NEMR3Init: Snail execution mode is active!
