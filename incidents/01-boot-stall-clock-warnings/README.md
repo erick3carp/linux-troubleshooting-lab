@@ -31,8 +31,10 @@
 | Userspace | 5.069 s | 4.975 s |
 | `graphical.target` | 5.025 s | 4.948 s |
 | `systemd-networkd-wait-online` | 1.984 s | 1.915 s |
-| `timesyncd` start to first NTP contact | about 36 s | about 37 s (monotonic timeline) |
+| `timesyncd` start to first NTP contact | about 36 s (wall-clock timestamps) | about 37 s (monotonic timeline) |
 | Clocksource | tsc | tsc |
+
+The kernel-phase difference should not be read as a NIC effect. The stall signature also appeared under virtio, and each configuration has only one boot.
 
 **Stalled boot (virtio):** kernel log timestamps jump from 3.39 s to 17.21 s. The watchdog message at 17.21 s reports `wd_nsec` of 13.19 s, which matches the gap.
 
@@ -49,7 +51,7 @@
 
 **Backend:** `VBox.log` shows `HMR3Init: Attempting fall back to NEM: VT-x is not available`, WinHvPlatform imports, and `NEMR3Init: Snail execution mode is active!` (file: `evidence/vbox-log-nem.txt`).
 
-**Evidence files:** `evidence/` TODO: list the redacted files you commit (for example `boot-time.txt`, `blame.txt`, `critical-chain.txt`, `pci.txt`, `clock.txt`, `timesyncd-journal.txt`).
+**Evidence files:** `evidence/vbox-log-nem.txt` (committed). The guest-side outputs (`systemd-analyze`, `journalctl`, `pci.txt`) were collected but are not published yet; they are being redacted first.
 
 ## Hypotheses
 
@@ -64,7 +66,7 @@
 ## Tests (one variable each)
 
 **Test 1: NIC e1000 to virtio**
-- Prediction written before the test: if e1000 caused the stall, it would disappear under virtio.
+- Expected if e1000 were the cause: the stall would disappear under virtio.
 - Held constant: graphics, CPUs, RAM, host.
 - Result: the stall signature persisted, and userspace timings were essentially unchanged.
 - Limits:
@@ -74,8 +76,8 @@
 
 **Test 2: stopwatch boot (independent clock)**
 - Result: no stall occurred, so it could not test H3.
-- The 38.46 s stopwatch vs 11.96 s `systemd-analyze` gap is not explained. The stopwatch includes VirtualBox startup, firmware, and bootloader time before the kernel, and I did not measure the split.
-- TODO: add what you observed about the guest clock vs the Windows clock (`date -Is` converted to your time zone).
+- The 38.46 s stopwatch vs 11.96 s `systemd-analyze` gap is not explained. The stopwatch includes VirtualBox startup, firmware, and bootloader time before the kernel, and the split was not measured.
+- Guest vs Windows clock comparison: **not measured**. The guest reported 03:01:44 UTC, but the Windows clock was not read at the same moment. Added to next steps.
 
 ## Root cause
 
@@ -87,15 +89,16 @@ None applied. The NIC was left on virtio, but this was not shown to be a fix.
 
 ## Verification
 
-TODO: describe how you will know the problem is resolved. For example: N consecutive boots with no gap above 5 s in `journalctl -k -o short-monotonic`, and a stopwatch time close to the `systemd-analyze` total.
+The problem will be considered resolved when 3 consecutive boots show no gap larger than 5 s in `journalctl -k -b -o short-monotonic`, and no `Long readout` line reports `wd_nsec` above 2 s. These thresholds are proposed criteria, not measured results.
 
 ## Lessons learned
 
 - **Collect evidence before changing anything.** A snapshot is useful only when evidence describes the state it captured.
-- **Guest-clock numbers are suspect when the clock is the problem.** One of my delay figures came from subtracting wall-clock times across a clock step. Monotonic timestamps and an independent stopwatch fix this.
+- **Guest-clock numbers are suspect when the clock is the problem.** A delay estimate computed by subtracting wall-clock times across a clock step was wrong. Monotonic timestamps and an independent stopwatch fix this.
 - **Silent flags hide failures.** `curl -s` hid a DNS failure caused by a missing dot in a hostname. `-sS` shows errors.
 - **Mistyped flags change meaning.** `curl -fdSL` sent a POST (the 403 came with 2 bytes of upload in the progress meter). The intended flags were `-fsSL`.
 - **Check the prompt path before running Git.** `fatal: not a git repository` came from running Git in `C:\Windows\System32` and in `C:\Projects`.
+- **Check which file you are editing.** Two files named `README.md` led to the write-up being saved in the repo root instead of the incident folder. `git status` and `git show --stat HEAD` show what a commit really contains.
 - **Security software can break tools.** Controlled folder access blocked `git clone` into Documents. The fix was cloning into `C:\Projects`.
 - **Line wraps corrupt copied paths.** A wrapped path gave "path not found". Build paths from `$HOME` instead of copying them from output.
 - **A negative or partial result is still a result.** Document what is ruled out, what is untested, and what to test next.
@@ -103,5 +106,7 @@ TODO: describe how you will know the problem is resolved. For example: N consecu
 ## Next steps
 
 - Repeat boots and log what differs between stalled and non-stalled boots (reboot vs cold start, host load, sleep/resume).
+- Read the Windows clock and the guest clock at the same moment to test H4.
+- Resolve a discrepancy: the 17.2 s screenshot and the 3.261 s `systemd-analyze` figure seem to come from the same boot but do not agree.
 - Test the Windows hypervisor hypothesis by disabling the relevant Windows features. This is a host-wide change, so create a restore point first.
 - Vary the graphics controller as a separate one-variable test.
