@@ -15,7 +15,11 @@ system recovery.
 
 ## Project Status
 
-- Environment preparation: In progress
+- Environment preparation: Completed (December 10, 2026)
+- Environment audit: 9 of 9 phases accepted
+- Required Linux tools: 22 of 22 installed
+- Lab readiness: Verified for basic troubleshooting exercises
+- Practical exercise approval: Pending
 - Official troubleshooting exercises: 0 of 10 completed
 - Preliminary boot instability investigation: Mitigated
 - Original boot instability root cause: Undetermined
@@ -31,8 +35,18 @@ system recovery.
 | Memory | 6 GB |
 | Virtual disk | 60 GB dynamically allocated |
 | Networking | NAT with virtio-net |
-| Remote administration | OpenSSH |
+| Remote administration | OpenSSH via localhost:2222 |
+| Linux kernel | 7.0.0-44-generic |
+| Recovery snapshot | L01-lab-ready-baseline |
 | Version control | Git and GitHub |
+
+## Environment Readiness
+
+The lab environment has completed infrastructure verification,
+controlled package maintenance, and post-restart validation.
+
+See the [Environment Readiness Report](docs/environment-readiness.md)
+for acceptance results, recovery checkpoints, and known limitations.
 
 ## Learning Objectives
 
@@ -71,6 +85,7 @@ the ten planned troubleshooting exercises.
 
 - `incidents/` - Technical incident reports and reviewed evidence.
 - `scripts/` - Diagnostic and automation scripts.
+- `docs/` - Environment readiness and technical documentation.
 - `README.md` - Project overview and progress.
 - `.gitignore` - Repository exclusion rules.
 
