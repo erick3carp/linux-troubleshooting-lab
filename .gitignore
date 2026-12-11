@@ -1,0 +1,35 @@
+# Sensitive information
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.ppk
+
+# Raw diagnostic evidence
+raw-evidence/
+l01-raw-evidence/
+*.log
+*.pcap
+*.pcapng
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Virtual machine files
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.sav
+*.iso
+
+# Temporary and operating system files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

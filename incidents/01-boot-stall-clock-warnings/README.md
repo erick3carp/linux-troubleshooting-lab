@@ -1,6 +1,6 @@
 # Incident 01: Intermittent boot stall and clock warnings
 
-**Status:** Closed for M3. Root cause **undetermined**. Hypotheses and next tests are listed below.
+**Status:** Mitigated and verified through EXP-01. Root cause **undetermined**. Earlier findings are retained for historical context; see the follow-up investigation below.
 
 ## Symptom
 
@@ -110,3 +110,104 @@ The problem will be considered resolved when 3 consecutive boots show no gap lar
 - Resolve a discrepancy: the 17.2 s screenshot and the 3.261 s `systemd-analyze` figure seem to come from the same boot but do not agree.
 - Test the Windows hypervisor hypothesis by disabling the relevant Windows features. This is a host-wide change, so create a restore point first.
 - Vary the graphics controller as a separate one-variable test.
+
+---
+
+## Follow-up Investigation: EXP-01
+
+**Date completed:** December 9, 2026
+
+**Status:** Mitigated and verified under tested conditions.
+Root cause remains undetermined.
+
+### Failure Reproduction
+
+On December 6, a subsequent boot using two virtual CPUs
+and the virtio network adapter failed to reach the login
+prompt after more than 30 minutes.
+
+VirtualBox reported a virtual timing catch-up failure
+with approximately 1417.56 seconds of accumulated lag.
+
+The guest also reported a clocksource watchdog warning
+and an implausibly high RAID6 benchmark result.
+
+These observations supported further investigation
+of virtual CPU execution and timekeeping.
+
+### Controlled Experiment
+
+Experiment ID: EXP-01
+
+Independent variable: Virtual CPU count.
+
+| Component | Before | After |
+|---|---|---|
+| Virtual CPUs | 2 | 1 |
+| RAM | 6144 MB | Unchanged |
+| Graphics | VMSVGA | Unchanged |
+| Network adapter | virtio | Unchanged |
+| Networking | NAT | Unchanged |
+| Execution backend | NEM | Unchanged |
+| Windows security | Enabled | Unchanged |
+
+Only the virtual CPU count was intentionally modified.
+
+### Verification Results
+
+| Attempt | Result | Observation |
+|---|---|---|
+| 1 | Exception | Successful startup followed by an orderly SIGINT-triggered reboot |
+| 2 | Passed | Clean cold boot; login observed after approximately 46.48 seconds |
+| 3 | Passed | Clean cold boot; login observed after approximately 44.09 seconds |
+
+The revised acceptance criterion was three documented
+attempts with at least two consecutive clean cold boots.
+
+This criterion was satisfied.
+
+Additional verified results:
+
+- Ubuntu recognized one virtual CPU.
+- SSH authentication and remote administration worked.
+- System time synchronization was operational.
+- Sustained responsiveness was verified.
+- No failed systemd units were reported.
+- No targeted filesystem errors were observed.
+- Graceful shutdown was verified.
+- Four existing VM snapshots were preserved.
+- Windows security settings remained unchanged.
+- Six copied VirtualBox log files passed SHA256 comparison.
+
+### Conclusion
+
+Reducing the VM from two virtual CPUs to one provided
+a successful operational mitigation under the tested
+light-workload conditions.
+
+The experiment does not establish that multiple virtual
+CPUs, NEM, or Windows security features were the root cause.
+
+### Remaining Limitations
+
+- The original root cause remains undetermined.
+- No repeated two-vCPU control experiment was performed.
+- Heavy-workload stability has not been established.
+- Previously observed NAT and IPv6 warnings remain open.
+- The Windows component store has one remaining
+  reported corruption item.
+- The origin of the SIGINT-triggered reboot is unknown.
+
+Further host-wide security changes are not required
+for the current lab scope.
+
+### Final Disposition
+
+Accepted for basic Linux troubleshooting exercises
+using the single-vCPU configuration.
+
+Raw diagnostic evidence remains stored locally and
+must be reviewed before publication.
+
+This preliminary investigation is separate from the
+ten planned practical troubleshooting exercises.
