@@ -1,0 +1,3 @@
+52812d1694cd47ea6f233872963ebbc6ddb1d1743e0f1c1d3b39018b701ee83a  ../inventory-app/config/app.conf
+74a2da6ecd1b5e46931d25e9c3488e6e313017b09cc5f5c3887de1b0889e7633  ../inventory-app/src/app.py
+2533b701a57974962e4a34bbb23eb17e4a71a14539acd95045e0b971b3f44fbf  application-log.txt

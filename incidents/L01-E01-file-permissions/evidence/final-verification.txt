@@ -1,0 +1,33 @@
+﻿L01-E01 - Final Verification Record
+
+Evidence collected: 2026-12-14 00:48:29 UTC
+Hostname: l01-ubuntu-server
+User: labadmin
+
+Final file metadata:
+400 -r-------- labadmin labadmin config/app.conf
+600 -rw------- labadmin labadmin logs/app.log
+600 -rw------- labadmin labadmin src/app.py
+
+Application execution status: 0
+
+Security acceptance tests:
+Configuration read access: 0
+Configuration write access: 1
+Log read access: 0
+Log write access: 0
+Source read access: 0
+Source execute access: 1
+
+Security acceptance result: 6/6 PASS
+Successful historical log entries: 5
+
+Windows SCP transfer integrity comparison:
+app.log: True
+app.conf: True
+app.py: True
+
+Evidence integrity result: 3/3 PASS
+
+This record summarizes observed terminal evidence.
+It is not an unmodified terminal transcript.
